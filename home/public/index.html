@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gheat, software engineer</title>
+<meta name="description" content="Software engineer at Pantheon. Founder of Teralis, co-founder of Kozyn.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gheat.net/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gheat.net/">
+<meta property="og:title" content="Gheat, software engineer">
+<meta property="og:description" content="Software engineer at Pantheon. Founder of Teralis, co-founder of Kozyn.">
+<meta property="og:image" content="https://gheat.net/site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GHEAT, above a year of contributions drawn in dots">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/style.css">
+<noscript><link rel="stylesheet" href="/site/noscript.css"></noscript>
+<script type="module" src="/site/app.js"></script>
+</head>
+<body>
+<main>
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <h1 class="sr">Gheat</h1>
+  <button type="button" id="home" aria-label="Back to start" hidden></button>
+  <button type="button" id="replay" aria-label="Play the opening again"></button>
+  <p id="day"></p>
+  <div id="pages">
+      <section id="work" data-page="Work" aria-labelledby="h-work" hidden>
+        <h2 class="sr" id="h-work">Work</h2>
+        <div class="grid">
+          <a class="row" href="https://teralis.dev/labs/snowfall/" data-word="SNOWFALL"><span class="ln"><span class="name">Snowfall</span></span><span class="ln"><span class="what">A full 3D skate and ski game that runs in your browser</span></span></a>
+          <a class="row" href="https://vitrel.app" data-word="VITREL"><span class="ln"><span class="name">Vitrel</span></span><span class="ln"><span class="what">A native Mac browser built for speed, with ads and trackers blocked</span></span></a>
+          <a class="row" href="https://kozyn.net" data-word="KOZYN"><span class="ln"><span class="name">Kozyn</span></span><span class="ln"><span class="what">Hears a whole music library like a DJ does and picks the next track</span></span></a>
+          <a class="row" href="https://github.com/Gheat1/tuistore" data-word="TUISTORE"><span class="ln"><span class="name">tuistore</span></span><span class="ln"><span class="what">The app store for the terminal. 740+ apps, 465 stars</span></span></a>
+          <a class="row" href="https://github.com/runpantheon/ltui" data-word="LTUI"><span class="ln"><span class="name">ltui</span></span><span class="ln"><span class="what">Linear in your terminal, open in about 50 ms. 133 stars</span></span></a>
+          <a class="row" href="https://github.com/Gheat1/NaviTui" data-word="NAVITUI"><span class="ln"><span class="name">NaviTui</span></span><span class="ln"><span class="what">A terminal music player with real cover art and synced lyrics</span></span></a>
+          <a class="row" href="https://github.com/Gheat1/ricekit" data-word="RICEKIT"><span class="ln"><span class="name">ricekit</span></span><span class="ln"><span class="what">The design system behind all of my terminal apps</span></span></a>
+          <a class="row" href="/anode/" data-word="ANODE"><span class="ln"><span class="name">Anode</span></span><span class="ln"><span class="what">A native code editor built around Claude Code, in 8 MB</span></span></a>
+          <div class="row" data-word="ATLAS"><span class="ln"><span class="name">Atlas</span></span><span class="ln"><span class="what">A desktop that a local AI agent can actually operate. Private</span></span></div>
+          <a class="row" href="https://teralis.dev/labs/seradon/" data-word="SERADON"><span class="ln"><span class="name">Seradon</span></span><span class="ln"><span class="what">A modular platform for aerial recon and tracking</span></span></a>
+          <a class="row" href="https://github.com/Gheat1/void-watch" data-word="VOIDWATCH"><span class="ln"><span class="name">Voidwatch</span></span><span class="ln"><span class="what">Multiplayer survival on a dead world, built in Godot</span></span></a>
+          <a class="row" href="https://github.com/Iam1an/Spaceships" data-word="SPACESHIPS"><span class="ln"><span class="name">Spaceships</span></span><span class="ln"><span class="what">Real-time 3D space combat. I built the multiplayer backend</span></span></a>
+          <a class="row" href="https://github.com/Gheat1/HyprMinimal" data-word="HYPRMINIMAL"><span class="ln"><span class="name">HyprMinimal</span></span><span class="ln"><span class="what">A complete Linux desktop in one greyscale palette</span></span></a>
+          <a class="row" href="https://github.com/Gheat1/greyify" data-word="GREYIFY"><span class="ln"><span class="name">greyify</span></span><span class="ln"><span class="what">Turns every site’s dark mode into the same clean grey</span></span></a>
+        </div>
+      </section>
+      <section id="about" data-page="About" aria-labelledby="h-about" hidden>
+        <h2 class="sr" id="h-about">About</h2>
+        <div class="split">
+          <div class="words">
+            <p class="big"><span class="ln"><span>I’ve built a web browser, a 3D game, an app store and a code editor, founded one company and <span class="nw">co-founded</span> another.</span></span></p>
+            <p class="body"><span class="ln d1"><span>Companies bring me in to work out how they should use AI. My open source has 700+ stars, and I haven’t missed a day on GitHub since July 2025. I was the first paid technical intern in a London hedge fund’s history, where I built the system that turned handwritten contracts into searchable data. Everything I host runs on a server rack I built and maintain myself.</span></span></p>
+            <p class="body"><span class="ln d2"><span>I’ve also shipped code to <a href="https://github.com/hamidi-dev/opentab">opentab</a>, <a href="https://github.com/runpantheon/ltui">ltui</a>, <a href="https://github.com/Iam1an/Spaceships">Spaceships</a> and <a href="https://github.com/Iam1an/Claude-O-Clock">Claude-O-Clock</a>.</span></span></p>
+          </div>
+          <div class="year" id="year" hidden><canvas role="img" aria-label="Every day of the last year on GitHub, one dot a day"></canvas><p></p></div>
+        </div>
+      </section>
+      <section id="experience" data-page="Experience" aria-labelledby="h-experience" hidden>
+        <h2 class="sr" id="h-experience">Experience</h2>
+        <div class="grid">
+          <a class="row" href="https://pantheon.run"><span class="ln"><span class="name">Pantheon</span></span><span class="ln"><span class="what">Full-stack engineer, <time data-since="2026-06">7 months</time></span></span></a>
+          <a class="row" href="https://kozyn.net"><span class="ln"><span class="name">Kozyn</span></span><span class="ln"><span class="what">Co-founder and CTO, <time data-since="2026-04">9 months</time></span></span></a>
+          <a class="row" href="https://teralis.dev"><span class="ln"><span class="name">Teralis</span></span><span class="ln"><span class="what">Founder and CEO, <time data-since="2026-08">5 months</time></span></span></a>
+          <a class="row" href="https://github.com/Gheat1/tuistore"><span class="ln"><span class="name">tuistore</span></span><span class="ln"><span class="what">Creator and maintainer, <time data-since="2026-07">6 months</time></span></span></a>
+          <a class="row" href="https://github.com/Gheat1"><span class="ln"><span class="name">Independent</span></span><span class="ln"><span class="what">Systems and security, open source, 2 years</span></span></a>
+          <div class="row"><span class="ln"><span class="name">AI consulting</span></span><span class="ln"><span class="what">Advising companies on how to put AI to work</span></span></div>
+          <div class="row"><span class="ln"><span class="name">Hedge fund</span></span><span class="ln"><span class="what">Engineering intern, London, 2 months</span></span></div>
+          <div class="row"><span class="ln"><span class="name">Volunteer</span></span><span class="ln"><span class="what">Taught computer science to younger students</span></span></div>
+          <div class="row"><span class="ln"><span class="name">Stanford Continuing Studies</span></span><span class="ln"><span class="what">AI and venture capital, 2 months</span></span></div>
+          <div class="row"><span class="ln"><span class="name">Princeton summer program</span></span><span class="ln"><span class="what">Python and hardware, 6 weeks</span></span></div>
+        </div>
+      </section>
+      <section id="philosophy" data-page="Philosophy" aria-labelledby="h-philosophy" hidden>
+        <h2 class="sr" id="h-philosophy">Philosophy</h2>
+        <p class="big wide"><span class="ln"><span>I like software that is simple, logical and fast. If a screen needs explaining, it isn’t finished. If something isn’t useful, I take it out.</span></span></p>
+      </section>
+      <section id="contact" data-page="Contact" aria-labelledby="h-contact" hidden>
+        <h2 class="sr" id="h-contact">Contact</h2>
+        <noscript><p class="big">The form needs JavaScript. The links below work without it.</p></noscript>
+        <form id="form" method="post" action="/contact/send" novalidate autocomplete="on">
+          <div><label for="name">Your name</label><input id="name" name="name" type="text" maxlength="80" autocomplete="name" required></div>
+          <div><label for="reply">Email or Discord, so I can reply</label><input id="reply" name="reply" type="text" maxlength="120" autocomplete="email" autocapitalize="none" spellcheck="false" required></div>
+          <div class="full"><label for="message">Message</label><textarea id="message" name="message" maxlength="4000" rows="3" required></textarea></div>
+          <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="full act"><button type="submit" class="nv" data-label="Send" id="send"><span>[&nbsp;Send&nbsp;]</span></button><p id="status" role="status"></p></div>
+        </form>
+        <div id="sent" tabindex="-1" hidden><p class="big wide"><span class="ln"><span>Got it. I’ll get back to you.</span></span></p><button type="button" class="nv" data-label="Write another" id="again"><span>[&nbsp;Write another&nbsp;]</span></button></div>
+      </section>
+  </div>
+  <footer>
+    <div>
+      <p class="lede">Software engineer at Pantheon. Founder of Teralis, <span class="nw">co-founder</span> of Kozyn.</p>
+      <nav aria-label="Main">
+        <button type="button" class="nv" data-go="Work" data-label="Work" aria-expanded="false" aria-controls="work"><span>[&nbsp;Work&nbsp;]</span></button>
+        <button type="button" class="nv" data-go="About" data-label="About" aria-expanded="false" aria-controls="about"><span>[&nbsp;About&nbsp;]</span></button>
+        <button type="button" class="nv" data-go="Experience" data-label="Experience" aria-expanded="false" aria-controls="experience"><span>[&nbsp;Experience&nbsp;]</span></button>
+        <button type="button" class="nv" data-go="Philosophy" data-label="Philosophy" aria-expanded="false" aria-controls="philosophy"><span>[&nbsp;Philosophy&nbsp;]</span></button>
+        <button type="button" class="nv" data-go="Contact" data-label="Contact" aria-expanded="false" aria-controls="contact"><span>[&nbsp;Contact&nbsp;]</span></button>
+      </nav>
+    </div>
+    <ul class="social">
+      <li><a href="https://github.com/Gheat1" rel="me noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/jaedendavison/" rel="me noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+      <li><a href="https://discord.gg/ceMeHz4nU8" rel="me noopener" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li>
+      <li><a href="https://x.com/Gheat32" rel="me noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+    </ul>
+  </footer>
+</main>
+</body>
+</html>

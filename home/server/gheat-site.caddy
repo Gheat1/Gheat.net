@@ -1,0 +1,44 @@
+# gheat.net front page and contact form. Imported at the top of the gheat.net block in /etc/caddy/Caddyfile.
+# Touches /, /site/* and /contact/* only, plus one rule that hides old backup files.
+
+@gheat_front path / /index.html /site/*
+header @gheat_front {
+	Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests"
+	Strict-Transport-Security "max-age=31536000"
+	X-Content-Type-Options "nosniff"
+	X-Frame-Options "DENY"
+	Referrer-Policy "strict-origin-when-cross-origin"
+	Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=()"
+	Cross-Origin-Opener-Policy "same-origin"
+	Cache-Control "no-cache"
+	-Server
+}
+
+# Dated copies of old pages live in the web root. Nobody outside needs them.
+@gheat_backups path *.bak *.bak.*
+rewrite @gheat_backups /not-here
+
+# The analytics page sits behind a Cloudflare login at /dash, but its handler answers to anything that starts
+# with "dash", and the login does not. Only the exact addresses the login covers may reach it.
+@gheat_dash_leak {
+	path /dash*
+	not expression `{http.request.orig_uri}.matches("^/dash(/|\\.html)?([?].*)?$")`
+}
+rewrite @gheat_dash_leak /not-here
+
+# The form keeps no visitor addresses, so the access log should not either.
+log_skip /contact/*
+
+# One path matcher on purpose: Caddy sorts those by length, so this beats the catch-all.
+# A named matcher with two paths would sort after it and never run.
+handle /contact/* {
+	request_body {
+		max_size 8KB
+	}
+	reverse_proxy 127.0.0.1:8377 {
+		transport http {
+			dial_timeout 2s
+			response_header_timeout 12s
+		}
+	}
+}

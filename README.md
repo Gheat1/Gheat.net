@@ -1,5 +1,8 @@
 # gheat.net
 
+The live homepage is in [`home/`](home/). Everything below is the older 3D site, which now lives at
+[gheat.net/watching](https://gheat.net/watching).
+
 Immersive landing page: a dark 3D room with a CRT playing a sinister 80s
 corporate VHS tape, which zooms into a Windows-95-style retro OS.
 

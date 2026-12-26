@@ -1,0 +1,45 @@
+[Unit]
+Description=gheat.net contact form
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/env node /opt/gheat-contact/contact.mjs
+Environment=NODE_ENV=production CONTACT_ORIGIN=https://gheat.net CONTACT_PORT=8377
+# Optional. Holds one line, the Discord webhook address. Leave the file empty for no ping.
+LoadCredential=discord-webhook:/etc/gheat-contact/discord-webhook
+Restart=always
+RestartSec=3
+
+# A throwaway user that owns nothing but its own inbox
+DynamicUser=yes
+StateDirectory=gheat-contact
+StateDirectoryMode=0700
+UMask=0077
+
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+MemoryMax=192M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

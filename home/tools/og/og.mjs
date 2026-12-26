@@ -1,0 +1,3 @@
+import{createServer}from'node:http';import{readFile,writeFile}from'node:fs/promises';const R=process.argv[2],S=process.argv[3];
+createServer(async(q,r)=>{if(q.method==='PUT'){const b=[];for await(const c of q)b.push(c);await writeFile(R+'/site/og.png',Buffer.concat(b));r.end();console.log('saved');setTimeout(()=>process.exit(),300);return}
+try{const f=q.url==='/og.html'?S+'/og.html':['/site/dots.js','/site/year.json'].includes(q.url)?R+q.url:null;const b=await readFile(f);r.writeHead(200,{'content-type':f.endsWith('js')?'text/javascript':f.endsWith('html')?'text/html':'application/json'}).end(b)}catch{r.writeHead(404).end()}}).listen(4411,'127.0.0.1');setTimeout(()=>process.exit(1),90000)

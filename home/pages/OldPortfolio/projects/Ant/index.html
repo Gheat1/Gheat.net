@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Langton’s ant</title>
+<meta name="description" content="A tiny ant that draws its own road.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/style.css">
+<link rel="stylesheet" href="/site/page.css">
+<script type="module" src="/site/ant.js"></script>
+</head>
+<body>
+<h1 class="sr">Langton’s ant</h1>
+<canvas id="ant" role="img" aria-label="An ant walking over a grid of dots, flipping each one it steps on"></canvas>
+<div class="panel"><button type="button" class="nv" id="go" data-label="Start"><span>[&nbsp;Start&nbsp;]</span></button><button type="button" class="nv" id="more" data-label="Add an ant"><span>[&nbsp;Add an ant&nbsp;]</span></button><button type="button" class="nv" id="reset" data-label="Start over"><span>[&nbsp;Start over&nbsp;]</span></button><label for="speed">Speed <input id="speed" type="range" min="2" max="13" step=".5" value="8"></label><a class="nv" href="/OldPortfolio/#projects" data-label="Back"><span>[&nbsp;Back&nbsp;]</span></a><p class="what" id="steps"></p></div>
+</body>
+</html>

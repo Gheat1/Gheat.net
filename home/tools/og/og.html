@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;color:#000}canvas{width:1200px;height:630px;display:block}</style><canvas id=c></canvas><script type=module>
+import{Liquid,word}from'/site/dots.js';const q=new Liquid(c),{from,n}=await(await fetch('/site/year.json')).json();q.ptr.on=false;const top=Math.max(...n),o=[...n].sort((a,b)=>a-b),W=1040,g=W/17.8,P=W/53,Y=421,f=new Date(from+'T12:00Z').getUTCDay();
+q.to(word('GHEAT',600,Y-190-g*.35,W,g),{snap:true});q.cal=n.map((v,i)=>{const a=i+f,x=80+P/2+Math.floor(a/7)*P,y=Y+P/2+a%7*P,r=v?P*(.17+.32*(.45*Math.sqrt(v/top)+.55*(o.indexOf(v)/o.length)**1.6)):P*.08;return{x,y,r,tx:x,ty:y,tr:r,vx:0,vy:0,n:null}});q.stop();q.draw();
+const k=document.createElement('canvas');k.width=1200;k.height=630;const z=k.getContext('2d');z.fillStyle='#fff';z.fillRect(0,0,1200,630);z.drawImage(q.cv,0,0,1200,630);k.toBlob(async b=>{await fetch('/og',{method:'PUT',body:b});document.title='saved'})</script>

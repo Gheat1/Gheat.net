@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh the contribution graph on gheat.net every morning
+
+[Timer]
+OnCalendar=*-*-* 09:10:00 UTC
+RandomizedDelaySec=20m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

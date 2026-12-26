@@ -1,0 +1,69 @@
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--bg:#fff;--fg:#000;--dim:#6b6b6b;--line:#c9c9c9;--pad:clamp(20px,2.8vw,40px);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0;font-weight:inherit}
+a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{position:relative;min-height:100vh;min-height:100svh;padding:var(--pad);display:flex;flex-direction:column;overflow:hidden}
+#dots{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;pointer-events:none}
+#home{position:absolute;z-index:2;left:var(--pad);top:var(--pad);height:76px;width:min(70vw,420px)}
+#replay{position:absolute;z-index:1;left:6%;right:6%}
+#day{position:absolute;inset:0 0 auto;padding:0 20px;text-align:center;font-size:17px;line-height:1.4;color:var(--dim);pointer-events:none;opacity:0;transition:opacity .4s}
+#day.on{opacity:1}
+#pages{position:relative;flex:1;padding:clamp(126px,16vh,180px) 0 28px}
+footer{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.4;color:var(--dim);text-wrap:balance;margin-bottom:14px}
+.nw{white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(12px,1.4vw,20px)}
+.nv{display:inline-grid;align-items:center;min-height:44px;font-size:clamp(18px,1.5vw,21px);letter-spacing:-.01em}
+.nv span{grid-area:1/1;transition:font-weight .3s cubic-bezier(.2,.8,.2,1)}
+/* an unseen bold copy holds the width, so nothing shifts when a link goes bold */
+.nv::after{content:"[\a0" attr(data-label) "\a0]";grid-area:1/1;font-weight:700;visibility:hidden}
+.nv:hover span,.nv:focus-visible span,.nv[aria-expanded=true] span{font-weight:700}
+.social{display:flex;gap:6px;margin:0 -11px;padding:0;list-style:none}
+.social a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;transition:transform .5s cubic-bezier(.3,1.9,.4,1)}
+.social a:hover{transform:translateY(-4px)}
+.social svg{width:22px;height:22px;fill:currentColor}
+/* lines slide up out of a mask */
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.ln>span{display:block;animation:rise .9s var(--ease) both}
+.grid>*:nth-child(n+4) .ln>span{animation-delay:.05s}.grid>*:nth-child(n+7) .ln>span{animation-delay:.1s}.grid>*:nth-child(n+10) .ln>span{animation-delay:.15s}
+.d1>span{animation-delay:.08s!important}.d2>span{animation-delay:.16s!important}
+@keyframes rise{from{transform:translateY(115%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(250px,calc((100% - 80px)/3))),1fr));gap:0 40px}
+.row{display:block;padding:9px 0;transition:opacity .35s}
+.grid:hover .row:not(:hover){opacity:.35}
+.name{font-size:clamp(21px,1.75vw,25px);font-weight:500;letter-spacing:-.02em;line-height:1.25}
+.what{font-size:17px;line-height:1.35;color:var(--dim);text-wrap:balance}
+.split{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:flex-start}
+.split>*{flex:1 1 340px;min-width:0}
+.split>.words{max-width:620px}
+.big{font-size:clamp(24px,2.35vw,34px);line-height:1.24;letter-spacing:-.025em;text-wrap:pretty}
+.big.wide{max-width:24em;font-size:clamp(24px,2.6vw,38px);line-height:1.28}
+.body{margin-top:18px;font-size:clamp(18px,1.35vw,19px);line-height:1.5;text-wrap:pretty}
+.body a{white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.body a:hover{text-decoration-thickness:2px}
+.year{max-width:500px;margin:0 auto;width:100%}
+.year canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y}
+.year p{margin-top:14px;min-height:23px;text-align:center;font-size:17px;line-height:1.35;color:var(--dim)}
+/* contact */
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px 32px;max-width:680px}
+.full{grid-column:1/-1}
+label{display:block;font-size:17px;line-height:1.35;color:var(--dim)}
+input,textarea{display:block;width:100%;margin:4px 0 0;padding:8px 0 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:inherit;font:inherit;font-size:clamp(20px,1.7vw,24px);line-height:1.4;letter-spacing:-.015em;transition:border-color .3s,box-shadow .3s}
+textarea{min-height:5.4em;max-height:40vh;resize:vertical;field-sizing:content}
+input:hover,textarea:hover{border-color:var(--fg)}
+input:focus,textarea:focus{outline:0;border-color:var(--fg);box-shadow:0 1px 0 var(--fg)}
+[aria-invalid=true]{border-color:var(--fg);border-bottom-style:dashed}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+.act .nv{font-size:clamp(21px,1.9vw,27px)}
+.act .nv[disabled]{opacity:.4;cursor:default}
+#status{font-size:17px;line-height:1.4;color:var(--dim);min-height:24px}
+#sent{outline:0}
+#sent .big{margin-bottom:14px}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}

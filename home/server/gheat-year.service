@@ -1,0 +1,15 @@
+[Unit]
+Description=Refresh the contribution graph on gheat.net
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=gheat
+ExecStart=/usr/bin/env node /opt/gheat-contact/update-year.mjs /var/www/gheat-home/site/year.json
+ProtectSystem=strict
+ReadWritePaths=/var/www/gheat-home/site
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
